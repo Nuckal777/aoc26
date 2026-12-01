@@ -1,0 +1,14 @@
+package:
+  name: aoc26
+  dependencies:
+    - console
+    - effect
+    - node-fs
+    - prelude
+  test:
+    main: Test.Main
+    dependencies: []
+workspace:
+  packageSet:
+    registry: 85.2.0
+  extraPackages: {}
