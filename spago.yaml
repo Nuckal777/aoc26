@@ -4,6 +4,7 @@ package:
     - console
     - effect
     - node-fs
+    - node-process
     - prelude
   test:
     main: Test.Main
