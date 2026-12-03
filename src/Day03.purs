@@ -5,8 +5,7 @@ import Prelude
 import Data.Array ((..))
 import Data.Array as Array
 import Data.Foldable (sum)
-import Data.Int (fromNumber, toNumber)
-import Data.Maybe (Maybe(..), fromMaybe)
+import Data.Maybe (Maybe(..))
 import Data.Set (Set)
 import Data.Set as Set
 import Data.String.CodeUnits (toCharArray)
@@ -21,26 +20,19 @@ solve :: Effect Unit
 solve = do
   forest <- map parseRow <$> lines <$> readTextFile Encoding.UTF8 "input/day03-1.txt"
   logShow $ calc forest
-  logShow $ (_ / 2) $ Array.length $ Array.filter (checkForSquare (allPoints forest)) $ allDiags forest
+  logShow $ (_ / 2) $ Array.length $ Array.filter (checkForSquare (allPoints forest)) $ uniquePairs $ pointList forest
   where
   pointList f = Array.concatMap (\(Tuple s y) -> map (\x -> Tuple x y) $ Array.fromFoldable s) $ enumerate f
   allPoints f = Set.fromFoldable $ pointList f
-  allDiags f = uniquePairs $ pointList f
 
+-- assumes the provided tuple is an edge of a square
+-- counts every square twice, each square provides 4 edges, 2 of which have the correct orientation to satisfy the rotation
 checkForSquare :: Set (Tuple Int Int) -> (Tuple (Tuple Int Int) (Tuple Int Int)) -> Boolean
-checkForSquare points (Tuple (Tuple x1 y1) (Tuple x2 y2)) = fromMaybe false contains1 && fromMaybe false contains2
+checkForSquare points (Tuple (Tuple x1 y1) (Tuple x2 y2)) = Set.member corner1 points && Set.member corner2 points
   where
-  midpoint = Tuple (((toNumber x1) + (toNumber x2)) / 2.0) (((toNumber y1) + (toNumber y2)) / 2.0)
-  dx = (toNumber x2 - toNumber x1) / 2.0
-  dy = (toNumber y2 - toNumber y1) / 2.0
-  contains1 = do
-    y <- fromNumber $ snd midpoint + dx
-    x <- fromNumber $ fst midpoint - dy
-    pure $ Set.member (Tuple x y) points
-  contains2 = do
-    y <- fromNumber $ snd midpoint - dx
-    x <- fromNumber $ fst midpoint + dy
-    pure $ Set.member (Tuple x y) points
+  rot = Tuple (y1 - y2) (x2 - x1)
+  corner1 = Tuple (x1 + fst rot) (y1 + snd rot)
+  corner2 = Tuple (x2 + fst rot) (y2 + snd rot)
 
 enumerate :: forall a. Array a -> Array (Tuple a Int)
 enumerate x = Array.zip x $ 0 .. Array.length x
