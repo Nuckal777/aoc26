@@ -7,13 +7,12 @@ import Data.Foldable (product)
 import Data.Int (fromString)
 import Data.Map (Map)
 import Data.Map as Map
-import Data.String (Pattern(..), split, trim)
 import Data.Tuple (Tuple, fst, snd)
 import Effect (Effect)
 import Effect.Console (logShow)
 import Node.Encoding as Encoding
 import Node.FS.Sync (readTextFile)
-import Utils (frequencies)
+import Utils (frequencies, lines)
 
 solve :: Effect Unit
 solve = do
@@ -23,9 +22,6 @@ solve = do
   where
   freqElems s = Array.sortBy (\a b -> compare (snd b) (snd a)) $ elems $ frequencies $ Array.mapMaybe fromString $ lines s
   prod3 l = product $ map fst $ Array.take 3 l
-
-lines :: String -> Array String
-lines = trim >>> split (Pattern "\n")
 
 elems :: forall k v. Map k v -> Array (Tuple k v)
 elems = Map.toUnfoldable

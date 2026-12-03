@@ -8,6 +8,7 @@ import Data.Int (fromString)
 import Data.Maybe (Maybe(..), maybe)
 import Day01 as Day01
 import Day02 as Day02
+import Day03 as Day03
 import Effect (Effect)
 import Effect.Console (log)
 import Node.Process (argv)
@@ -21,4 +22,4 @@ main = do
       Just idx -> maybe (log "no solution found") identity $ solutions Array.!! (idx - 1)
       Nothing -> log "not a number"
   where
-  solutions = [ Day01.solve, Day02.solve ]
+  solutions = [ Day01.solve, Day02.solve, Day03.solve ]

@@ -6,6 +6,7 @@
         "core": {
           "dependencies": [
             "console",
+            "debug",
             "effect",
             "node-fs",
             "node-process",
@@ -813,6 +814,15 @@
         "partial",
         "prelude",
         "tuples"
+      ]
+    },
+    "debug": {
+      "type": "registry",
+      "version": "6.0.3",
+      "integrity": "sha256-Lsd/kq+4q1eZRMBKkzoFFS+DZH/0w57vXwm2deqyTSo=",
+      "dependencies": [
+        "functions",
+        "prelude"
       ]
     },
     "distributive": {
