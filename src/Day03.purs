@@ -2,7 +2,6 @@ module Day03 where
 
 import Prelude
 
-import Data.Array ((..))
 import Data.Array as Array
 import Data.Foldable (sum)
 import Data.Maybe (Maybe(..))
@@ -14,7 +13,7 @@ import Effect (Effect)
 import Effect.Console (logShow)
 import Node.Encoding as Encoding
 import Node.FS.Sync (readTextFile)
-import Utils (lines)
+import Utils (enumerate, lines, uniquePairs)
 
 solve :: Effect Unit
 solve = do
@@ -34,19 +33,10 @@ checkForSquare points (Tuple (Tuple x1 y1) (Tuple x2 y2)) = Set.member corner1 p
   corner1 = Tuple (x1 + fst rot) (y1 + snd rot)
   corner2 = Tuple (x2 + fst rot) (y2 + snd rot)
 
-enumerate :: forall a. Array a -> Array (Tuple a Int)
-enumerate x = Array.zip x $ 0 .. Array.length x
-
 parseRow :: String -> Set Int
 parseRow s = Set.fromFoldable $ map snd $ Array.filter (fst >>> (==) '#') $ enumerate arr
   where
   arr = toCharArray s
-
-uniquePairs :: forall a. Array a -> Array (Tuple a a)
-uniquePairs x = do
-  (Tuple a i) <- enumerate x
-  b <- Array.drop (i + 1) x
-  pure $ Tuple a b
 
 calc :: Array (Set Int) -> Int
 calc forest = case Array.uncons forest of
